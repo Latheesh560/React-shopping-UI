@@ -1,0 +1,271 @@
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+
+
+.headersection {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: rgb(93, 136, 229);
+  color: white;
+  padding-top: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+}
+
+.center ul li {
+  list-style: none;
+  display: inline-flex;
+  margin: 0px 10px;
+}
+
+.title {
+  font-size: 1rems;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: gold;
+
+
+}
+
+.left {
+  flex: 2;
+  /* border: 1px solid black;*/
+}
+
+.center {
+  flex: 4;
+  /*border: 1px solid black;*/
+}
+
+.search {
+  flex: 2;
+  /*border: 1px solid black;*/
+
+}
+
+.search input {
+  padding: 10px;
+  width: 20rem;
+  border-radius: 5px;
+  margin-left: -100px;
+}
+
+.right {
+  flex: 4;
+  /*border: 1px solid black;*/
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 10px;
+}
+
+.bannerbox {
+  margin: 10px 0px;
+}
+
+.bannerbox img {
+  width: 100%;
+
+
+}
+
+/* ========== COLLECTION SECTION ========== */
+.collectionsection {
+  padding: 3rem 1.5rem 4rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+}
+
+.collection-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.collectionsection h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  position: relative;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: fadeUp 0.6s ease;
+}
+
+.collection-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  letter-spacing: 0.04em;
+  margin-top: 0.25rem;
+}
+
+/* When section has no collection-header (e.g. Womancollection) */
+.collectionsection>h2 {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 👕 MEN TITLE */
+.men-title {
+  color: #1e3a5f;
+}
+
+.men-title::before {
+  content: "👕 ";
+  font-size: 1.75rem;
+}
+
+.men-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -12px;
+  border-radius: 2px;
+}
+
+.menImages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.productCard {
+  text-align: center;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.06);
+}
+
+.productCard-imageWrap {
+  position: relative;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.productCard-imageWrap img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.4s ease;
+}
+
+.productCard:hover .productCard-imageWrap img {
+  transform: scale(1.06);
+}
+
+.menImages img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.collectionsection img {
+  width: 100%;
+}
+
+/* 👗 WOMEN TITLE */
+.women-title {
+  color: #c2185b;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 30px 0 20px;
+  color: #222;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.women-title::before {
+  content: "👗 ";
+  font-size: 32px;
+}
+
+.women-title::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: #c2185b;
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+}
+
+.cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.cart-icon {
+  font-size: 19px;
+}
+
+.price {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #1e293b;
+  letter-spacing: 0.02em;
+}
+
+/* Legacy: ensure img inside productCard (no imageWrap) still works */
+.productCard image {
+  transform: translateX(-500px);
+  animation: left-right 1.5s ease forwards;
+  animation-delay: 0.8s;
+}
+
+@media (max-width: 640px) {
+  .collectionsection {
+    padding: 2rem 1rem 3rem;
+  }
+
+  .collectionsection h2 {
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .menImages {
+    gap: 1rem;
+  }
+
+  .productCard-imageWrap img,
+  .menImages img {
+    height: 220px;
+  }
+}
